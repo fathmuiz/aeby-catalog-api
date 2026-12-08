@@ -1,218 +1,168 @@
-# WEEK 10: Input Validation, Java 8 Essentials & JWT Security - Starter Template
+# Aeby Catalog API
 
-## 📚 Deskripsi Project
-Template starter project untuk pembelajaran Week 10 yang mencakup:
-- **Input Validation**: Menggunakan Jakarta Bean Validation (@Valid, @NotBlank, @Min, dll)
-- **Java 8 Essentials**: Optional<T> dan Lambda Expression () ->
-- **Global Exception Handling**: @RestControllerAdvice untuk menangani error secara terpusat
-- **JWT Authentication**: Spring Security + JWT Token untuk stateless authentication
+Aplikasi katalog produk sederhana dengan backend REST API menggunakan Spring Boot dan frontend web untuk melihat, menambah, mengubah, serta menghapus produk. Data produk disimpan di MySQL.
 
----
+Repository: <https://github.com/fathmuiz/aeby-catalog-api>
 
-## 🚀 Memulai
+## Fitur
 
-### STEP 1: Clone Repository
+- Melihat seluruh produk dan detail produk berdasarkan ID.
+- Menambah, mengubah, dan menghapus produk.
+- Validasi nama, ID, dan harga produk.
+- Menyimpan data menggunakan Spring Data JPA dan MySQL.
+- Menampilkan katalog melalui frontend HTML, CSS, dan JavaScript.
+- Endpoint login sederhana yang menghasilkan JWT untuk kebutuhan pembelajaran.
+
+> **Catatan keamanan:** Login saat ini menggunakan akun contoh `admin` / `password123`. Endpoint produk masih diizinkan tanpa JWT (`permitAll`), jadi token login belum digunakan untuk membatasi akses. Jangan gunakan konfigurasi dan kredensial contoh ini untuk aplikasi produksi.
+
+## Teknologi
+
+- Java 21
+- Spring Boot
+- Spring Web, Spring Data JPA, Spring Security, dan Jakarta Validation
+- MySQL
+- HTML, CSS, dan JavaScript
+- Maven Wrapper
+
+## Persiapan
+
+Pastikan sudah tersedia:
+
+- JDK 21
+- MySQL yang sedang berjalan
+- Git
+
+## Menjalankan backend
+
+1. Clone repository dan masuk ke folder project:
+
+   ```bash
+   git clone https://github.com/fathmuiz/aeby-catalog-api.git
+   cd aeby-catalog-api
+   ```
+
+2. Periksa konfigurasi database di `src/main/resources/application.properties`:
+
+   ```properties
+   spring.datasource.url=jdbc:mysql://localhost:3306/catalog_db?createDatabaseIfNotExist=true
+   spring.datasource.username=root
+   spring.datasource.password=
+   ```
+
+   Sesuaikan `username` dan `password` dengan akun MySQL di komputer Anda. URL tersebut meminta MySQL membuat database `catalog_db` jika database belum ada. MySQL harus berjalan dan akun yang dipakai harus memiliki izin yang diperlukan.
+
+3. Jalankan aplikasi dari folder project:
+
+   ```bash
+   ./mvnw spring-boot:run
+   ```
+
+   Di Windows, gunakan:
+
+   ```bat
+   mvnw.cmd spring-boot:run
+   ```
+
+Backend berjalan di `http://localhost:8081`.
+
+## Menjalankan frontend
+
+Jalankan perintah ini dari folder utama project di terminal terpisah:
+
 ```bash
-git clone https://github.com/riskiana-academy/spring-catalog-api.git
-cd spring-catalog-api
+python -m http.server 5500 --directory frontend
 ```
 
-### STEP 2: Setup Database
-Database akan otomatis dibuat saat aplikasi startup dengan parameter `?createDatabaseIfNotExist=true`
+Kemudian buka <http://localhost:5500>. Frontend memakai API di `http://localhost:8081/api/products`, jadi backend dan MySQL harus tetap berjalan.
 
-**Optional - Manual setup:**
-```bash
-mysql -u root -p
-> CREATE DATABASE catalog_db;
-```
+## Endpoint API
 
-### STEP 3: Update application.properties (Jika diperlukan)
-File: `src/main/resources/application.properties`
+Semua endpoint menggunakan base URL `http://localhost:8081`.
 
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/catalog_db?createDatabaseIfNotExist=true
-spring.datasource.username=root
-spring.datasource.password=    # Isi password MySQL Anda (jika ada)
-```
+| Method | Endpoint | Kegunaan |
+| --- | --- | --- |
+| `POST` | `/api/auth/login` | Membuat JWT dengan akun contoh |
+| `GET` | `/api/products` | Mengambil semua produk |
+| `GET` | `/api/products/{id}` | Mengambil satu produk berdasarkan ID |
+| `POST` | `/api/products` | Membuat produk |
+| `PUT` | `/api/products/{id}` | Mengubah nama dan harga produk |
+| `DELETE` | `/api/products/{id}` | Menghapus produk |
 
-### STEP 4: Build & Run
-```bash
-# Menggunakan Maven
-mvn clean install
-mvn spring-boot:run
+### Login
 
-# Atau menggunakan IDE (VS Code, IntelliJ) → Run Application.java
-```
+Request:
 
-Server berjalan di: `http://localhost:8080`
-
----
-
-## 🏗️ Struktur Project
-
-```
-src/main/java/com/budiluhur/spring/catalog/api/
-├── Application.java                 # Spring Boot Main Class
-├── controller/
-│   ├── AuthController.java          # POST /api/auth/login
-│   └── ProductController.java       # GET, POST /api/products
-├── service/
-│   └── ProductService.java          # Business logic (Optional + Lambda)
-├── model/
-│   └── Product.java                 # JPA Entity
-├── repository/
-│   └── ProductRepository.java       # JPA Repository
-├── dto/
-│   ├── ProductCreateRequest.java   # Request DTO (dengan validasi)
-│   ├── LoginRequest.java           # Login DTO
-│   └── AuthResponse.java           # Response DTO
-├── exception/
-│   ├── ResourceNotFoundException.java # Custom Exception
-│   └── GlobalExceptionHandler.java   # Global Exception Handler
-└── config/
-    ├── SecurityConfig.java          # Spring Security Configuration
-    └── JwtUtils.java               # JWT Token Generator
-```
-
----
-
-## 📋 ASSIGNMENT: 4 Steps untuk Mahasiswa
-
-> **👉 Baca file [LAB_GUIDE.md](./LAB_GUIDE.md) untuk instruksi detail!**
-
-Mahasiswa perlu mengimplementasikan 4 step berikut:
-
-### **STEP 1: Tambahkan Validasi Annotations pada ProductCreateRequest.java**
-- File: `src/main/java/com/budiluhur/spring/catalog/api/dto/ProductCreateRequest.java`
-- Task: Tambahkan `@NotBlank`, `@NotNull`, `@Min` annotations pada setiap field
-- Lihat: **LAB_GUIDE.md → PART 1**
-
-### **STEP 2: Pasang @Valid Annotation di ProductController**
-- File: `src/main/java/com/budiluhur/spring/catalog/api/controller/ProductController.java`
-- Task: Tambahkan `@Valid` pada `@RequestBody ProductCreateRequest request` di method `createProduct()`
-- Lihat: **LAB_GUIDE.md → PART 1**
-
-### **STEP 3: Buat Global Exception Handler**
-- File: `src/main/java/com/budiluhur/spring/catalog/api/exception/GlobalExceptionHandler.java`
-- Task: Buat class baru dengan `@RestControllerAdvice` dan `@ExceptionHandler` untuk handle validation errors
-- Lihat: **LAB_GUIDE.md → PART 1**
-
-### **STEP 4: Testing via Postman**
-- Test Login JWT
-- Test Input Valid → Expected 201 Created
-- Test Input Invalid (empty fields) → Expected 400 Bad Request
-- Test ID tidak ada → Expected 404 Not Found
-- Lihat: **LAB_GUIDE.md → POSTMAN Testing Checklist**
-
-## 📝 API Endpoints
-
-### 1. Login (Generate JWT Token)
 ```http
 POST /api/auth/login
 Content-Type: application/json
+```
 
+```json
 {
   "username": "admin",
   "password": "password123"
 }
-
-Response (200 OK):
-{
-  "token": "eyJhbGciOiJIUzI1NiJ9...",
-  "tokenType": "Bearer"
-}
 ```
 
-### 2. Get All Products
-```http
-GET /api/products
+Jika berhasil, API mengembalikan `token` dan `tokenType` (`Bearer`). Kredensial ini hanya untuk contoh pembelajaran.
 
-Response (200 OK):
-[
-  {
-    "id": "PROD001",
-    "name": "Laptop",
-    "price": 15000000.0
-  }
-]
-```
+### Membuat produk
 
-### 3. Get Product by ID
-```http
-GET /api/products/PROD001
-
-Response (200 OK):
-{
-  "id": "PROD001",
-  "name": "Laptop",
-  "price": 15000000.0
-}
-
-Response (404 Not Found):
-{
-  "error": "Produk dengan ID 'PROD001' tidak ditemukan!"
-}
-```
-
-### 4. Create New Product
 ```http
 POST /api/products
 Content-Type: application/json
+```
 
+```json
 {
-  "id": "PROD002",
-  "name": "Mouse",
-  "price": 150000.0
-}
-
-Response (201 Created):
-{
-  "id": "PROD002",
-  "name": "Mouse",
-  "price": 150000.0
-}
-
-Response (400 Bad Request - Validasi Gagal):
-{
-  "id": "ID produk wajib diisi",
-  "name": "Nama produk tidak boleh kosong",
-  "price": "Harga minimal Rp 1.000"
+  "id": "PROD001",
+  "name": "Laptop",
+  "price": 15000000
 }
 ```
 
----
+ID dan nama tidak boleh kosong, dan harga minimal Rp1.000.
 
-## 📚 Referensi Validation Annotations
+### Mengubah produk
 
-| Annotation | Fungsi | Contoh |
-|-----------|--------|---------|
-| `@NotBlank` | String tidak boleh kosong | `@NotBlank(message = "...")` |
-| `@NotNull` | Value tidak boleh null | `@NotNull` |
-| `@Min` | Minimal value untuk Number | `@Min(value = 1000)` |
-| `@Max` | Maximal value untuk Number | `@Max(value = 999999999)` |
-| `@Size` | Ukuran String/Collection | `@Size(min=5, max=50)` |
-| `@Email` | Format email valid | `@Email` |
-| `@Pattern` | Regex pattern | `@Pattern(regexp = "^[A-Z].*")` |
+ID produk ditentukan di URL. Body hanya berisi nama dan harga:
 
----
+```http
+PUT /api/products/PROD001
+Content-Type: application/json
+```
 
-## 🎓 Learning Outcomes
+```json
+{
+  "name": "Laptop Baru",
+  "price": 16000000
+}
+```
 
-Setelah menyelesaikan assignment ini, mahasiswa akan memahami:
-- ✅ Jakarta Bean Validation dan cara menggunakan `@Valid`
-- ✅ Java 8 Optional + Lambda Expression untuk null-safe programming
-- ✅ Global Exception Handling dengan `@RestControllerAdvice`
-- ✅ JWT Authentication dan stateless security
-- ✅ Best practices dalam API design dan error handling
+### Respons error
 
----
+- `400 Bad Request`: data produk tidak lolos validasi.
+- `404 Not Found`: produk dengan ID tersebut tidak ditemukan.
+- `401 Unauthorized`: username atau password login tidak sesuai.
 
-## 📖 Referensi Lengkap
+## Struktur utama
 
-👉 **[LAB_GUIDE.md](./LAB_GUIDE.md)** - Instruksi detail 4 steps assignment
-👉 **[HELP.md](./HELP.md)** - Troubleshooting & FAQ
+```text
+.
+├── frontend/                 # Halaman katalog dan JavaScript frontend
+├── src/main/java/            # Backend Spring Boot
+├── src/main/resources/       # Konfigurasi aplikasi
+├── src/test/                 # Pengujian
+├── pom.xml                   # Konfigurasi Maven dan dependency
+├── LAB_GUIDE.md              # Panduan praktikum
+├── LAB_GUIDE_WEEK11.md       # Panduan Week 11
+├── LAB_GUIDE_WEEK12.md       # Panduan Week 12
+└── HELP.md                   # Bantuan dan troubleshooting
+```
 
----
+## Panduan lainnya
 
-**Happy Coding! 🚀**
-
+- [HELP.md](./HELP.md)
+- [LAB_GUIDE.md](./LAB_GUIDE.md)
+- [LAB_GUIDE_WEEK11.md](./LAB_GUIDE_WEEK11.md)
+- [LAB_GUIDE_WEEK12.md](./LAB_GUIDE_WEEK12.md)
