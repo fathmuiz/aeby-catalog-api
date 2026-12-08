@@ -4,6 +4,8 @@ Aplikasi katalog produk sederhana dengan backend REST API menggunakan Spring Boo
 
 Repository: <https://github.com/fathmuiz/aeby-catalog-api>
 
+> **Project lanjutan:** Repository ini merupakan pengembangan dari [catalog-product](https://github.com/fathmuiz/catalog-product), aplikasi katalog produk yang sebelumnya dibuat menggunakan Jakarta Servlet dan embedded Apache Tomcat. Pada project ini, backend dikembangkan menjadi REST API dengan Spring Boot, serta ditambahkan penyimpanan MySQL dan fitur CRUD produk.
+
 ## Fitur
 
 - Melihat seluruh produk dan detail produk berdasarkan ID.
