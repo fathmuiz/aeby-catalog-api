@@ -15,14 +15,30 @@ Repository: <https://github.com/fathmuiz/aeby-catalog-api>
 
 > **Catatan keamanan:** Login saat ini menggunakan akun contoh `admin` / `password123`. Endpoint produk masih diizinkan tanpa JWT (`permitAll`), jadi token login belum digunakan untuk membatasi akses. Jangan gunakan konfigurasi dan kredensial contoh ini untuk aplikasi produksi.
 
-## Teknologi
+## Tech Stack
 
-- Java 21
-- Spring Boot
-- Spring Web, Spring Data JPA, Spring Security, dan Jakarta Validation
-- MySQL
-- HTML, CSS, dan JavaScript
-- Maven Wrapper
+![Java 21](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
+![Spring Boot 4.2.0](https://img.shields.io/badge/Spring%20Boot-4.2.0-6DB33F?logo=springboot&logoColor=white)
+![Spring Data JPA](https://img.shields.io/badge/Spring%20Data-JPA-6DB33F?logo=spring&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-Frontend-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-Frontend-1572B6?logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-Frontend-F7DF1E?logo=javascript&logoColor=black)
+![Maven Wrapper](https://img.shields.io/badge/Maven-Wrapper-C71A36?logo=apachemaven&logoColor=white)
+
+- **Backend:** Spring Web, Spring Data JPA, Spring Security, Jakarta Validation, dan JJWT.
+- **Database:** MySQL.
+- **Frontend:** HTML, CSS, dan JavaScript tanpa framework tambahan.
+- **Build tool:** Maven Wrapper.
+
+## Diagram Arsitektur
+
+```mermaid
+flowchart LR
+    User[Pengguna] --> Frontend[Frontend HTML CSS JavaScript]
+    Frontend -->|HTTP REST API| API[Spring Boot API]
+    API -->|Spring Data JPA| Database[(MySQL)]
+```
 
 ## Persiapan
 
