@@ -1,4 +1,4 @@
-# Aeby Catalog API
+# Spring Catalog API
 
 REST API dan web katalog produk untuk melihat, menambah, mengubah, dan menghapus produk.
 
